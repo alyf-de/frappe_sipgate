@@ -1,0 +1,21 @@
+name: Commitlint
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  commitlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install pre-commit
+        run: python -m pip install pre-commit 'nodeenv>=1.11.1'
+      - name: Test the commit-msg hook
+        run: |
+          echo 'chore: test commitlint' > .git/COMMIT_EDITMSG
+          pre-commit run commitlint --hook-stage commit-msg --commit-msg-filename .git/COMMIT_EDITMSG
